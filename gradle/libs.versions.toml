@@ -1,6 +1,7 @@
 [versions]
 agp = "8.7.0"
 kotlin = "2.0.20"
+ksp = "2.0.20-1.0.14"
 composeBom = "2024.12.00"
 coreKtx = "1.15.0"
 lifecycle = "2.8.4"
@@ -47,6 +48,7 @@ gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 jetbrains-kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 [bundles]
 compose = [
@@ -59,5 +61,4 @@ compose = [
 room = [
     "androidx-room-runtime",
     "androidx-room-ktx",
-    "androidx-room-compiler",
 ]

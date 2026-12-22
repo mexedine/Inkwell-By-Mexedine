@@ -36,6 +36,9 @@ jobs:
           build-tools-version: 35.0.0
           platform-tools-version: latest
 
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
