@@ -64,6 +64,67 @@ enum class PaperTexture(
 }
 
 @Serializable
+data class ReferenceImage(
+    val id: String = UUID.randomUUID().toString(),
+    val uri: String, // MediaStore URI or file path
+    val name: String,
+    val opacity: Float = 0.5f,
+    val positionX: Float = 0f,
+    val positionY: Float = 0f,
+    val scale: Float = 1.0f,
+    val rotation: Float = 0f,
+    val isVisible: Boolean = true,
+    val layerId: String? = null // Optional: attach to specific layer
+) {
+    fun copyWith(
+        id: String? = null,
+        uri: String? = null,
+        name: String? = null,
+        opacity: Float? = null,
+        positionX: Float? = null,
+        positionY: Float? = null,
+        scale: Float? = null,
+        rotation: Float? = null,
+        isVisible: Boolean? = null,
+        layerId: String? = null
+    ): ReferenceImage = ReferenceImage(
+        id = id ?: this.id,
+        uri = uri ?: this.uri,
+        name = name ?: this.name,
+        opacity = opacity ?: this.opacity,
+        positionX = positionX ?: this.positionX,
+        positionY = positionY ?: this.positionY,
+        scale = scale ?: this.scale,
+        rotation = rotation ?: this.rotation,
+        isVisible = isVisible ?: this.isVisible,
+        layerId = layerId ?: this.layerId
+    )
+}
+
+@Serializable
+data class LayerGroup(
+    val id: String = UUID.randomUUID().toString(),
+    val name: String,
+    val isExpanded: Boolean = true,
+    val layerIds: List<String> = emptyList(),
+    val order: Int = 0
+) {
+    fun copyWith(
+        id: String? = null,
+        name: String? = null,
+        isExpanded: Boolean? = null,
+        layerIds: List<String>? = null,
+        order: Int? = null
+    ): LayerGroup = LayerGroup(
+        id = id ?: this.id,
+        name = name ?: this.name,
+        isExpanded = isExpanded ?: this.isExpanded,
+        layerIds = layerIds ?: this.layerIds,
+        order = order ?: this.order
+    )
+}
+
+@Serializable
 data class Project(
     val id: String = UUID.randomUUID().toString(),
     val name: String = "Untitled",
@@ -71,7 +132,9 @@ data class Project(
     val modifiedAt: Long = System.currentTimeMillis(),
     val canvasSettings: CanvasSettings = CanvasSettings(),
     val layers: List<Layer> = emptyList(),
+    val layerGroups: List<LayerGroup> = emptyList(),
     val frames: List<Frame> = emptyList(),
+    val referenceImages: List<ReferenceImage> = emptyList(),
     val animationSettings: AnimationSettings = AnimationSettings(),
     val currentFrameIndex: Int = 0,
     val selectedLayerId: String? = null,
@@ -88,7 +151,9 @@ data class Project(
         modifiedAt: Long? = null,
         canvasSettings: CanvasSettings? = null,
         layers: List<Layer>? = null,
+        layerGroups: List<LayerGroup>? = null,
         frames: List<Frame>? = null,
+        referenceImages: List<ReferenceImage>? = null,
         animationSettings: AnimationSettings? = null,
         currentFrameIndex: Int? = null,
         selectedLayerId: String? = null,
@@ -104,7 +169,9 @@ data class Project(
         modifiedAt = modifiedAt ?: System.currentTimeMillis(),
         canvasSettings = canvasSettings ?: this.canvasSettings,
         layers = layers ?: this.layers,
+        layerGroups = layerGroups ?: this.layerGroups,
         frames = frames ?: this.frames,
+        referenceImages = referenceImages ?: this.referenceImages,
         animationSettings = animationSettings ?: this.animationSettings,
         currentFrameIndex = currentFrameIndex ?: this.currentFrameIndex,
         selectedLayerId = selectedLayerId ?: this.selectedLayerId,
@@ -126,6 +193,12 @@ data class Project(
 
     val sortedFrames: List<Frame>
         get() = frames.sortedBy { it.order }
+
+    val sortedLayerGroups: List<LayerGroup>
+        get() = layerGroups.sortedBy { it.order }
+
+    val visibleReferenceImages: List<ReferenceImage>
+        get() = referenceImages.filter { it.isVisible }
 }
 
 @Serializable

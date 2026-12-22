@@ -81,6 +81,9 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.coil.compose)
     implementation(libs.gson)
+    implementation(libs.androidx.media3.transformer)
+    implementation(libs.androidx.media3.common)
+    implementation(libs.gifencoder)
 
     testImplementation(libs.junit)
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:${project.ext.get("kotlinVersion") ?: "2.0.20"}")

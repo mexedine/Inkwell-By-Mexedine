@@ -13,6 +13,7 @@ data class Layer(
     val blendMode: BlendMode = BlendMode.NORMAL,
     val isLocked: Boolean = false,
     val order: Int = 0,
+    val groupId: String? = null, // For layer grouping
     val strokes: List<BrushStroke> = emptyList(),
     val bitmapKey: String? = null
 ) {
@@ -24,6 +25,7 @@ data class Layer(
         blendMode: BlendMode? = null,
         isLocked: Boolean? = null,
         order: Int? = null,
+        groupId: String? = null,
         strokes: List<BrushStroke>? = null,
         bitmapKey: String? = null
     ): Layer = Layer(
@@ -34,6 +36,7 @@ data class Layer(
         blendMode = blendMode ?: this.blendMode,
         isLocked = isLocked ?: this.isLocked,
         order = order ?: this.order,
+        groupId = groupId ?: this.groupId,
         strokes = strokes ?: this.strokes,
         bitmapKey = bitmapKey ?: this.bitmapKey
     )
@@ -67,12 +70,3 @@ enum class BlendMode(val id: String, val name: String) {
     ADD("add", "Add"),
     SUBTRACT("subtract", "Subtract");
 }
-
-@Serializable
-data class LayerGroup(
-    val id: String = UUID.randomUUID().toString(),
-    val name: String,
-    val isExpanded: Boolean = true,
-    val layerIds: List<String> = emptyList(),
-    val order: Int = 0
-)

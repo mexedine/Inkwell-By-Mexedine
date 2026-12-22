@@ -20,6 +20,8 @@ junitJupiter = "5.11.0"
 espresso = "3.5.1"
 uiTest = "1.5.4"
 robolectric = "4.11.1"
+media3 = "1.5.0"
+gifencoder = "1.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -43,6 +45,9 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+androidx-media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
+androidx-media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3" }
+gifencoder = { group = "com.github.egor-u", name = "gifencoder", version.ref = "gifencoder" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
