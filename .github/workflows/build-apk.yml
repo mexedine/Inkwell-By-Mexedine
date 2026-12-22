@@ -30,14 +30,13 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 35
           cmdline-tools-version: latest
           accept-android-sdk-licenses: true
+          packages: platforms;android-35 build-tools;35.0.0 platform-tools
 
       - name: Accept Android SDK licenses (fallback)
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager --list | grep -E "(platforms;android-35|build-tools;35.0.0|platform-tools|emulator)" | xargs -r sdkmanager
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
