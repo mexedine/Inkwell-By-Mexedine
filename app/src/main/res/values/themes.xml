@@ -1,0 +1,29 @@
+<resources>
+    <style name="Theme.Inkwell" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/inkwell_primary</item>
+        <item name="colorPrimaryContainer">@color/inkwell_primary_container</item>
+        <item name="colorSecondary">@color/inkwell_secondary</item>
+        <item name="colorSecondaryContainer">@color/inkwell_secondary_container</item>
+        <item name="colorTertiary">@color/inkwell_tertiary</item>
+        <item name="colorTertiaryContainer">@color/inkwell_tertiary_container</item>
+        <item name="colorSurface">@color/inkwell_surface</item>
+        <item name="colorSurfaceVariant">@color/inkwell_surface_variant</item>
+        <item name="colorBackground">@color/inkwell_background</item>
+        <item name="colorError">@color/inkwell_error</item>
+        <item name="colorOnPrimary">@color/inkwell_on_primary</item>
+        <item name="colorOnPrimaryContainer">@color/inkwell_on_primary_container</item>
+        <item name="colorOnSecondary">@color/inkwell_on_secondary</item>
+        <item name="colorOnSecondaryContainer">@color/inkwell_on_secondary_container</item>
+        <item name="colorOnTertiary">@color/inkwell_on_tertiary</item>
+        <item name="colorOnSurface">@color/inkwell_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/inkwell_on_surface_variant</item>
+        <item name="colorOnBackground">@color/inkwell_on_background</item>
+        <item name="colorOnError">@color/inkwell_on_error</item>
+        <item name="colorOutline">@color/inkwell_outline</item>
+        <item name="colorOutlineVariant">@color/inkwell_outline_variant</item>
+        <item name="android:statusBarColor">@color/inkwell_background</item>
+        <item name="android:navigationBarColor">@color/inkwell_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="database" path="inkwell.db" />
+    <exclude domain="sharedpref" path="inkwell_prefs.xml" />
+    <include domain="file" path="projects/" />
+</full-backup-content>

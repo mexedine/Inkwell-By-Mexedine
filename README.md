@@ -1,71 +1,123 @@
-# INKWELL
+# Inkwell — Native Android Drawing & Animation Studio
 
-A little crayon page for drawing, doodling, and frame-by-frame animation. INKWELL pairs a warm paper-and-pencil visual language with a browser-based canvas studio.
+A premium, offline-first drawing and frame-by-frame animation app built natively for Android with **Jetpack Compose**, **Material 3**, and **Kotlin 2.0+**.
 
-## What's inside
+## Features
 
-- **Drawing studio:** pencil, pen and crayon-style brushes, adjustable size and opacity, colour palette and custom colours.
-- **Canvas and paper:** paper/background packs, canvas sizing, fit controls and reference images.
-- **Layers:** add, duplicate, delete, toggle visibility and adjust opacity.
-- **Selection:** lasso selection and selection operations.
-- **Animation:** create, duplicate and delete frames, preview animation and adjust FPS.
-- **Export and backup:** export artwork and portable project data.
-- **Hand-drawn interface:** warm paper textures, rounded controls, playful loading animation and a notebook-inspired visual style.
+### Drawing Tools
+- **6 Brush Types**: Pencil, Pen, Crayon, Watercolor, Marker, Airbrush — each with unique texture shaders
+- **Eraser** with pressure-sensitive clearing
+- **Adjustable Size, Opacity, Hardness, Flow, Spacing, Smoothing**
+- **Pressure & Tilt Sensitivity** support
+- **Real-time stroke preview** with viewport-transform awareness
 
-## Repository layout
+### Layers
+- Unlimited layers with **visibility toggle, opacity, blend modes** (Normal, Multiply, Screen, Overlay, etc.)
+- **Drag-to-reorder**, duplicate, delete
+- **Offscreen ARGB_8888 Bitmap layers** composited via hardware-accelerated viewport
+- No unbounded `List<Path>` — all strokes rendered to persistent layer bitmaps
 
-```text
-.
-├── README.md
-├── index.html
-├── assets/
-│   └── screenshots/       # Add project screenshots here
-└── android/
-    ├── Inkwell-v1.6.7.apk
-    └── README.md
+### Animation
+- **Frame-by-frame animation** with per-frame duration
+- **Onion skinning** (previous/next frames, configurable opacity & color)
+- **Playback controls**: play, pause, FPS (1-60), loop, ping-pong
+- **Frame thumbnails** with drag-to-reorder
+
+### Canvas & Paper
+- **Configurable canvas size** (up to 4K+)
+- **Paper textures**: White, Cream, Linen, Kraft, Newsprint, Graph, Dark
+- **Grid overlay** with customizable spacing
+- **Viewport**: pan, zoom (0.1x-10x), rotate
+
+### Selection & Transform
+- **Lasso selection** with feathering
+- **Move, Transform, Fill, Eyedropper** tools
+- **Selection modes**: New, Add, Subtract, Intersect, Invert
+
+### Colors
+- **15 curated preset colors** (warm paper-and-pencil palette)
+- **Full HSV color picker** with live preview
+- **Eyedropper** from canvas
+
+### Data & Export
+- **Room database** for local project storage
+- **Project export/import** as `.inkwell` JSON
+- **PNG export** (current frame)
+- **GIF/MP4 export** (animation) — TODO
+- **Auto-save** on changes
+
+## Architecture
+
+```
+app/
+├── data/           # Room entities, DAO, Repository
+├── engine/         # BitmapLayerManager, StrokeRenderer (core rendering)
+├── model/          # Data classes (Project, Layer, Frame, Brush, etc.)
+├── ui/             # Compose UI (MainScreen, DrawingCanvas, Panels, Toolbars)
+└── InkwellApplication, MainActivity
 ```
 
-## Run the web app
+### Rendering Pipeline
+1. **StrokeRenderer** captures input points → builds smoothed `Path`
+2. **BitmapLayerManager** renders strokes to per-layer `ARGB_8888` `Bitmap` (offscreen)
+3. **Composite pass** blends visible layers with blend modes → single output `Bitmap`
+4. **Compose `Canvas`** draws composite bitmap + live stroke preview + selection overlay
 
-The supplied web build is a standalone HTML file. No package installation or build step is required.
+All heavy lifting runs on `Dispatchers.Default`; UI stays 60fps.
 
-1. Clone or download this repository.
-2. Open `index.html` in a modern browser.
-3. If browser restrictions affect file or download behaviour, serve the folder over HTTP instead, for example with `python -m http.server 8000`, then open `http://localhost:8000`.
+## Build Requirements
 
-## Android APK
+- **Android Studio Koala+** or **CLI with Gradle 8.7+**
+- **JDK 17**
+- **Android SDK 35** (compileSdk), **minSdk 26**
 
-- **Version:** 1.6.7
-- **File:** `android/Inkwell-v1.6.7.apk`
-- **Original filename:** `Inkwell_v1.6.7_1793794555785.apk`
-- **Size:** 9,603,129 bytes
-- **SHA-256:** `e79707d4dc0f57104222c64d305a2f430efa160b001d4eec978136a590378a8d`
+```bash
+./gradlew assembleDebug --no-daemon
+```
 
-The APK is the supplied compiled artifact. It is not represented as a build generated from the HTML source in this repository. Signing certificate, target-device compatibility and update behaviour should be verified before treating it as a production release.
+## Project Structure
 
-## Screenshots
+```
+Inkwell-By-Mexedine/
+├── app/
+│   ├── build.gradle.kts
+│   ├── proguard-rules.pro
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/inkwell/
+│       │   ├── data/           # Room persistence
+│       │   ├── engine/         # BitmapLayerManager, StrokeRenderer
+│       │   ├── model/          # @Serializable data models
+│       │   ├── ui/             # Compose screens & components
+│       │   ├── InkwellApplication.kt
+│       │   └── MainActivity.kt
+│       └── res/
+│           ├── values/strings.xml, colors.xml, themes.xml
+│           └── xml/file_paths.xml, backup_rules.xml, data_extraction_rules.xml
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle.properties
+├── gradle/libs.versions.toml
+└── gradle/wrapper/gradle-wrapper.properties
+```
 
-<img width="1080" height="2215" alt="1000103630" src="https://github.com/user-attachments/assets/8ef7e5db-75a4-41c4-ace7-2941c46d3a39" />
+## Tech Stack
 
-<img width="1080" height="2215" alt="1000103632" src="https://github.com/user-attachments/assets/6b75d349-4ec9-44ab-b845-1298c44d8309" />
+| Component | Version |
+|-----------|---------|
+| Kotlin | 2.0.20 |
+| AGP | 8.7.0 |
+| Compose BOM | 2024.12.00 |
+| Material 3 | 1.3.0 |
+| Room | 2.6.1 |
+| Coroutines | 1.8.0 |
+| Serialization | 1.6.3 |
+| Coil | 2.7.0 |
 
-<img width="1080" height="2215" alt="1000103634" src="https://github.com/user-attachments/assets/fd1831cc-4db7-405e-86db-87b994845668" />
-<img width="1080" height="2215" alt="1000103628" src="https://github.com/user-attachments/assets/a644f8c8-2d19-4d80-b37e-c59dc2661ba8" />
+## License
 
-<img width="1080" height="2215" alt="1000103636" src="https://github.com/user-attachments/assets/1b3f4a92-d830-4578-9a4c-226128c47c98" />
+MIT — see [LICENSE](LICENSE)
 
-<img width="1080" height="2215" alt="1000103638" src="https://github.com/user-attachments/assets/6696bbde-140a-4a07-b1d3-3dc206a328de" />
+---
 
-(I am a Terrible Artist, so I couldn't draw something good)
-
-## Important storage note
-
-The supplied HTML describes project drafts as local and in-memory, and warns that they are not stored after a refresh. Use the app's project backup/export feature to keep portable copies. This repository does not provide cloud sync or a backend service.
-
-## License and community ownership
-
-INKWELL's original project source code is licensed under the [MIT License](LICENSE).
-
-INKWELL is intended to be community-maintained. Contributors retain copyright in their own contributions; by submitting a contribution, contributors agree that it is made available under the project's MIT License. No single contributor automatically receives ownership of another contributor's work.
-
-The MIT license applies to the original project source and documentation covered by this repository's license. The compiled APK, third-party dependencies, external assets, artwork, names and logos may have separate copyright or license terms. Their presence in this repository does not, by itself, grant additional rights to redistribute or reuse them.
+**Built with ❤️ for Android. No NDK, no WebViews, pure Kotlin + Compose.**
