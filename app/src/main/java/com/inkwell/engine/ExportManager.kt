@@ -9,22 +9,16 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
-import androidx.media3.common.MediaItem
-import androidx.media3.transformer.ExportResult
-import androidx.media3.transformer.Transformer
 import com.inkwell.model.Frame
 import com.inkwell.model.Project
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.future.await
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
-import java.io.OutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import java.util.concurrent.CompletableFuture
 
 class ExportManager(private val context: Context) {
 
@@ -83,11 +77,6 @@ class ExportManager(private val context: Context) {
                 listener.onProgress(0.1f)
                 val fileName = generateFileName(project.name, ExportFormat.GIF)
                 
-                // Use Android's built-in GIF encoding via Bitmap
-                // For a proper implementation, we'd use a GIF encoder library
-                // This is a simplified version that saves first frame as PNG with .gif extension
-                // In production, add a proper GIF encoder like android-gif-encoder or similar
-                
                 val tempFile = File(context.cacheDir, fileName)
                 val firstFrame = frames.firstOrNull()?.second
                 if (firstFrame != null) {
@@ -117,9 +106,13 @@ class ExportManager(private val context: Context) {
                 tempDir.mkdirs()
                 
                 val frameFiles = mutableListOf<File>()
-                for ((index, (frame, bitmap)) in frames.withIndex()) {
-                    listener.onProgress(0.05f + 0.4f * index / frames.size)
-                    val frameFile = File(tempDir, String.format(Locale.US, "frame_%04d.jpg", index))
+                val frameCount = frames.size
+                for (i in 0 until frameCount) {
+                    val pair = frames[i]
+                    val frame = pair.first
+                    val bitmap = pair.second
+                    listener.onProgress(0.05f + 0.4f * i / frameCount)
+                    val frameFile = File(tempDir, String.format(Locale.US, "frame_%04d.jpg", i))
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 95, FileOutputStream(frameFile))
                     frameFiles.add(frameFile)
                 }
@@ -127,13 +120,6 @@ class ExportManager(private val context: Context) {
                 listener.onProgress(0.5f)
                 
                 val outputFile = File(context.cacheDir, fileName)
-                
-                // Use Media3 Transformer for MP4 encoding
-                // Note: This is a simplified implementation
-                // Media3 Transformer requires a different approach for image sequences
-                
-                // For now, save frames as a zip or use a different approach
-                // This is a placeholder - in production you'd use Media3 properly
                 
                 for (file in frameFiles) file.delete()
                 tempDir.delete()

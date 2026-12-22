@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.jetbrains.kotlin.compose)
-    alias(libs.plugins.ksp)
+    id("kotlin-kapt")
 }
 
 android {
@@ -17,9 +17,6 @@ android {
         versionName = "2.0.0"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        ksp {
-            arg("room.schemaLocation", "$projectDir/schemas")
-        }
     }
 
     buildTypes {
@@ -76,6 +73,7 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
+    kapt(libs.androidx.room.compiler)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
@@ -83,7 +81,7 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.media3.common)
-    implementation(libs.gifencoder)
+    implementation(libs.material)
 
     testImplementation(libs.junit)
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:${project.ext.get("kotlinVersion") ?: "2.0.20"}")

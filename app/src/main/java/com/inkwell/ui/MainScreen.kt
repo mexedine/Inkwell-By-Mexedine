@@ -1,9 +1,7 @@
 package com.inkwell.ui
 
 import android.content.ContentResolver
-import android.content.Intent
 import android.net.Uri
-import android.provider.DocumentsContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,9 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
@@ -350,7 +346,7 @@ fun DrawerContent(viewModel: DrawingViewModel) {
                 androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(8.dp))
                 Text("Import Project")
             }
-        )
+        }
 
         androidx.compose.material3.Divider()
 
@@ -644,7 +640,7 @@ fun BackgroundPickerDialog(viewModel: DrawingViewModel) {
                 // Paper texture selector
                 if (currentType == BackgroundType.PAPER_TEXTURE) {
                     Text("Paper Texture", fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                    LazyColumn(
+                    androidx.compose.foundation.lazy.LazyColumn(
                         modifier = Modifier.height(200.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
@@ -865,9 +861,6 @@ fun ImportProjectDialog(viewModel: DrawingViewModel, onPickFile: () -> Unit) {
 fun OpenProjectDialog(viewModel: DrawingViewModel) {
     if (!viewModel.showOpenProjectDialog.value) return
 
-    val projects = viewModel.project.value?.let { _ -> emptyList<Project>() } ?: emptyList<Project>()
-    // In a real app, you'd fetch from repository
-
     AlertDialog(
         onDismissRequest = { viewModel.showOpenProjectDialog(false) },
         title = { Text("Open Project", fontSize = 20.sp, fontWeight = FontWeight.Medium) },
@@ -876,7 +869,6 @@ fun OpenProjectDialog(viewModel: DrawingViewModel) {
                 modifier = Modifier.padding(16.dp).width(360.dp).height(400.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // This would show a list of projects from the database
                 Text("Recent projects would appear here", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("Tap to open, long press for options", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
             }

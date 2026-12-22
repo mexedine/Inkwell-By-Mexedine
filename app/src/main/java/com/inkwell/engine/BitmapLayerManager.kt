@@ -145,7 +145,7 @@ class BitmapLayerManager(
 
     private fun configurePencilPaint(paint: Paint, settings: BrushSettings) {
         paint.style = Paint.Style.STROKE
-        paint.pathEffect = ComposePathEffect(
+        paint.pathEffect = PathEffect.compose(
             DiscretePathEffect(settings.size * 0.15f, settings.size * 0.15f),
             CornerPathEffect(settings.size * 0.3f)
         )
@@ -169,7 +169,7 @@ class BitmapLayerManager(
 
     private fun configureCrayonPaint(paint: Paint, settings: BrushSettings) {
         paint.style = Paint.Style.STROKE
-        paint.pathEffect = ComposePathEffect(
+        paint.pathEffect = PathEffect.compose(
             DiscretePathEffect(settings.size * 0.25f, settings.size * 0.1f),
             CornerPathEffect(settings.size * 0.2f)
         )
@@ -222,7 +222,7 @@ class BitmapLayerManager(
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
         paint.alpha = (settings.opacity * 64).toInt()
-        paint.pathEffect = ComposePathEffect(
+        paint.pathEffect = PathEffect.compose(
             DiscretePathEffect(settings.size * 0.1f, settings.size * 0.05f),
             CornerPathEffect(settings.size * 0.5f)
         )
